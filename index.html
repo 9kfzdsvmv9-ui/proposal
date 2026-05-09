@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ты выйдешь за меня?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #764ba2;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        .heart {
+            display: inline-block;
+            color: #e74c3c;
+            animation: heartbeat 1.5s infinite;
+            margin: 0 10px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #555;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        .story {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #666;
+            margin: 40px 0;
+            text-align: left;
+            animation: fadeIn 1s ease-out 0.9s both;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            animation: fadeIn 1s ease-out 1.2s both;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9em;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .buttons {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease-out 1.5s both;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .no-btn {
+            background: #ecf0f1;
+            color: #555;
+        }
+
+        .no-btn:hover {
+            background: #bdc3c7;
+        }
+
+        .response {
+            margin-top: 40px;
+            font-size: 1.5em;
+            color: #e74c3c;
+            display: none;
+            animation: popIn 0.6s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #e74c3c;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+
+            .story {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Я люблю тебя <span class="heart">❤️</span></h1>
+        <p class="subtitle">И хочу провести с тобой всю жизнь</p>
+
+        <div class="story">
+            <p>Помнишь, когда мы впервые встретились? Я не знал, что моя жизнь вот-вот изменится навсегда.</p>
+            <p style="margin-top: 15px;">С каждым днём я люблю тебя всё больше. Твоя улыбка, твой смех, твоё сердце — всё в тебе делает меня счастливым.</p>
+            <p style="margin-top: 15px;">Я хочу просить у тебя руку и сердце. Хочу быть рядом с тобой в радости и в печали, в здоровье и в болезни.</p>
+            <p style="margin-top: 15px;"><strong>Выйдешь ли ты за меня?</strong></p>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item">📸 Фото 1</div>
+            <div class="gallery-item">📸 Фото 2</div>
+            <div class="gallery-item">📸 Фото 3</div>
+            <div class="gallery-item">📸 Фото 4</div>
+        </div>
+
+        <div class="buttons">
+            <button class="yes-btn" onclick="handleYes()">Да! ❤️</button>
+            <button class="no-btn" onclick="handleNo()">Нет</button>
+        </div>
+
+        <div class="response" id="response"></div>
+    </div>
+
+    <script>
+        function handleYes() {
+            const response = document.getElementById('response');
+            response.textContent = '🎉 Ты сделала меня самым счастливым человеком в мире! 🎉';
+            response.style.display = 'block';
+            createConfetti();
+        }
+
+        function handleNo() {
+            const noBtn = document.querySelector('.no-btn');
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = Math.random() * 80 + '%';
+            noBtn.style.top = Math.random() * 80 + '%';
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.background = ['#e74c3c', '#f39c12', '#667eea', '#764ba2'][Math.floor(Math.random() * 4)];
+                document.body.appendChild(confetti);
+
+                let top = 0;
+                const speed = Math.random() * 3 + 2;
+                const interval = setInterval(() => {
+                    top += speed;
+                    confetti.style.top = top + 'px';
+                    if (top > window.innerHeight) {
+                        clearInterval(interval);
+                        confetti.remove();
+                    }
+                }, 20);
+            }
+        }
+    </script>
+</body>
+</html>
